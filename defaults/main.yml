@@ -1,7 +1,7 @@
 ---
-flink_ver: 2.2.0
+flink_ver: 2.3.0
 flink_scala_ver: '2.12'
-flink_mirror: http://www.apache.org/dist/flink
+flink_mirror: https://www.apache.org/dist/flink
 flink_download_timeout_seconds: 600
 flink_install_parent_dir: /usr/local
 flink_checksums:
@@ -21,6 +21,9 @@ flink_checksums:
   '1.17.1':
     # https://www.apache.org/dist/flink//flink-1.17.1/flink-1.17.1-bin-scala_2.12.tgz.sha512
     '2.12': sha512:e4a0318a730c46bdf134e5fa071b7b01c634e7f2f131fe7f6fd44e8cff573f48497c2f1deaa9508f12cc2ab0ebb23564acb6f2dacbb4bd61ff2527cad3abe129
+  '1.17.2':
+    # https://www.apache.org/dist/flink/flink-1.17.2/flink-1.17.2-bin-scala_2.12.tgz.sha512
+    '2.12': sha512:9b46d872436d2288cada4c43353dc7ae49b8fc0bc0b0d6f9a9a689aa46ff6af086871d2efdc74f25ba4453b5692cf4a8d108b025d82bcb6f0fcceb1768f6efce
   '1.18.0':
     # https://www.apache.org/dist/flink//flink-1.18.0/flink-1.18.0-bin-scala_2.12.tgz.sha512
     '2.12': sha512:9bf1d4ed619a48f064f105a66f2d4c7046303f727f7f4c49e02364244ea514fdca63fef25ebaeab00b37ed9e08b6c31986a1885bf59f0cc5bd2927bb2729d1e6
@@ -33,24 +36,57 @@ flink_checksums:
   '1.19.1':
     # https://www.apache.org/dist/flink//flink-1.19.1/flink-1.19.1-bin-scala_2.12.tgz.sha512
     '2.12': sha512:2be32fd038d078c9701f3557d0409b432a5d358749528a8f9113cec119972941b99b8dd375dd4e22e4895a8319b5409533209b3afd5fe73aeaa03566d76f0cc0
+  '1.19.3':
+    # https://www.apache.org/dist/flink/flink-1.19.3/flink-1.19.3-bin-scala_2.12.tgz.sha512
+    '2.12': sha512:8c69131bf6027c5936b9467c100a83b7f04fe4e86f55de777587d1ba74288b8997a305679836d8d871acfd60d43dd6101f93708d1784b3ba22d20e8f47e7dc3e
   '1.20.0':
     # https://www.apache.org/dist/flink//flink-1.20.0/flink-1.20.0-bin-scala_2.12.tgz.sha512
     '2.12': sha512:2af8c4d0329df8b139d8ad50ef9179bfed98907a9df7d4411b6e60ff60ca8105f81d07d8d2b7b904e214e68f10c9dfa3616274ca692a2b18de66f3541597a71d
   '1.20.1':
     # https://www.apache.org/dist/flink//flink-1.20.1/flink-1.20.1-bin-scala_2.12.tgz.sha512
     '2.12': sha512:c50105a095839c663074d6a242e72d0e27886f584e0d568a89e3cf84b87da2b5cf188e230f65890a4622192ddad49b347d57ea5fe1c3510d27484b64a4b4c415
+  '1.20.3':
+    # https://www.apache.org/dist/flink/flink-1.20.3/flink-1.20.3-bin-scala_2.12.tgz.sha512
+    '2.12': sha512:a26e9b970d1d390000bf1c5ce41455906f1a05c453538f974d2c63a36242ee922301c27578810bf549c274b3f2ff8d9da97f04eeae6926cfa81fe7e4b96ea203
+  '1.20.4':
+    # https://www.apache.org/dist/flink/flink-1.20.4/flink-1.20.4-bin-scala_2.12.tgz.sha512
+    '2.12': sha512:980120df8c57011c49899b848b13c219949f1e645d829f6deec9ee8e12fe65dacba8105de8faef7f8aecd372c46022394f0b2dfb32c5a0067a45b54df5a49ddc
+  '1.20.5':
+    # https://www.apache.org/dist/flink/flink-1.20.5/flink-1.20.5-bin-scala_2.12.tgz.sha512
+    '2.12': sha512:c846ecbcc4a1705724832acdbad27538c31f17aa494e8b69ff5f92d724574be83d1dff0b363aa0570e5a448f529224705d967d0d14df3267143eec5064a52a1f
+  '1.20.6':
+    # https://www.apache.org/dist/flink/flink-1.20.6/flink-1.20.6-bin-scala_2.12.tgz.sha512
+    '2.12': sha512:95928396b32936c334dd4f2d0edd5a180dde1568dc1a2936066bd83e8086ad92e2ba4c0a76be6c83cc48839e943d3119903a1ea0188a5449375d75f069e37eae
   '2.0.0':
     # https://www.apache.org/dist/flink//flink-2.0.0/flink-2.0.0-bin-scala_2.12.tgz.sha512
     '2.12': sha512:0edeb57f9bc263faa6b817f783596e0370d11c7b2dd9e9bf8ab42b13f6bc55e026e6ba56415252e8a8c3d2b038313453968618dbf72b2391e0a6b54de41354bc
   '2.0.1':
     # https://www.apache.org/dist/flink//flink-2.0.1/flink-2.0.1-bin-scala_2.12.tgz.sha512
     '2.12': sha512:e9cf3c39ade9d8f1b354b45e13e4e245388f2fd475ff6a02981fa4d36160619f9b17ca8317bfa56ba2b20d543642d1db17eb20cdc8c71a0bf3f1290ebf4705c8
+  '2.0.2':
+    # https://www.apache.org/dist/flink/flink-2.0.2/flink-2.0.2-bin-scala_2.12.tgz.sha512
+    '2.12': sha512:4387f231d2520aed03e5266b06df494265bba063010e6292c38c9a186baf50198bccf2dcece0c089c4274765c6d489fd564c08256cb5b6e4be0d9d4326181dda
   '2.1.0':
     # https://www.apache.org/dist/flink//flink-2.1.0/flink-2.1.0-bin-scala_2.12.tgz.sha512
     '2.12': sha512:6923aa7ca113b733e7c8b4b92946776979f7fb44c497f4e1efa3a9f1274a789163740e0d32f66a54c55b35d4ddabd5adf52c2496e8e2cbc53a65511bdc4bd398
   '2.1.1':
     # https://www.apache.org/dist/flink//flink-2.1.1/flink-2.1.1-bin-scala_2.12.tgz.sha512
     '2.12': sha512:00b64415456bea9d7d1d2515e91696b0ea057dc49fe8558de0d97e16a69e3fcdf89f34cd723c89be5bc1d7b8a190d0156e9261b37875bdee71a8767d047550fd
+  '2.1.2':
+    # https://www.apache.org/dist/flink/flink-2.1.2/flink-2.1.2-bin-scala_2.12.tgz.sha512
+    '2.12': sha512:4efb386500102b6c2ebd7c68b8d17bae122a3f7556cd354e7ad26209808333421d01303f92486aff3d9ba05656b5f3e9dc45fc5e62e331b6dbfee62325eed478
+  '2.1.3':
+    # https://www.apache.org/dist/flink/flink-2.1.3/flink-2.1.3-bin-scala_2.12.tgz.sha512
+    '2.12': sha512:8f882586d0c396d0e05a71b10322e501487dccd6bedea6b91d824d3935ee0e959512787413a05ae865e2579a715d462b7139a9740568abaddd2d8da4b9770697
   '2.2.0':
     # https://www.apache.org/dist/flink//flink-2.2.0/flink-2.2.0-bin-scala_2.12.tgz.sha512
     '2.12': sha512:3e6a7d259af85ffaa45aaf1726898d2b1349642ae40cb946f091b2eca3eed165f9f8268b5d10c6f279e9681ceb8cea6ac95bd9b4304946d8877d4f214fff5020
+  '2.2.1':
+    # https://www.apache.org/dist/flink/flink-2.2.1/flink-2.2.1-bin-scala_2.12.tgz.sha512
+    '2.12': sha512:9beb619520a9b9a94d71e165f51c2c2bf67d180fee2a6f88a85b05f23b513efd12897669b6b8b000a7f16c8c8835c3bdb1e7b83133ef63056dc98a2a67105f60
+  '2.3.0':
+    # https://www.apache.org/dist/flink/flink-2.3.0/flink-2.3.0-bin-scala_2.12.tgz.sha512
+    '2.12': sha512:e5863767caeaa7c72e45fc62d45f7df9f435a1c83aed813ea550db39e9221194d148ea4a6c3bfb5604335974729c579d48c6c4c3eb43502e37310a0bf982462a
+  '2.3.1':
+    # https://www.apache.org/dist/flink/flink-2.3.1/flink-2.3.1-bin-scala_2.12.tgz.sha512
+    '2.12': sha512:0ae6bd6d27225048bbe9b4315d8ecb3694cba4590f5391dbea596fb9d2f34ec1a2dedca266d6eb7bef8ba4a21f3987a258ea0e8c69cf964057aa0af4303837ce
