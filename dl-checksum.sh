@@ -26,6 +26,6 @@ dl_ver() {
     dl "$ver" "$scala_ver"
 }
 
-for v in "${@:-2.3.0}"; do
+for v in "${@:-2.3.1}"; do
     dl_ver "$v"
 done
