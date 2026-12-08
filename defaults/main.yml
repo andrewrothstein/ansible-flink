@@ -1,5 +1,5 @@
 ---
-flink_ver: 2.3.0
+flink_ver: 2.3.1
 flink_scala_ver: '2.12'
 flink_mirror: https://www.apache.org/dist/flink
 flink_download_timeout_seconds: 600
