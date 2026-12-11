@@ -1,9 +1,29 @@
 ---
+- name: Resolve platform specific vars
+  ansible.builtin.include_vars: '{{ item }}'
+  with_first_found:
+    - files:
+        - '{{ ansible_facts["distribution"] }}-{{ ansible_facts["distribution_release"] }}.yml'
+        - '{{ ansible_facts["distribution"] }}.yml'
+        - '{{ ansible_facts["os_family"] }}.yml'
+      skip: true
+      paths:
+        - '{{ role_path }}/vars'
+- name: Installing andrewrothstein.bash
+  ansible.builtin.include_role:
+    name: andrewrothstein.bash
+- name: Installing OS pkgs flink's launch scripts need
+  become: true
+  become_user: root
+  ansible.builtin.package:
+    name: '{{ flink_dep_os_pkgs | default([]) }}'
+    state: present
 - name: Installing andrewrothstein.temurin
   ansible.builtin.include_role:
     name: andrewrothstein.temurin
   vars:
     temurin_app: jre
+    temurin_ver: '{{ flink_temurin_ver }}'
 - name: Check for flink installation...
   become: true
   ansible.builtin.stat:
@@ -13,15 +33,27 @@
 - name: Downloading and installing flink
   when: not flink_binary.stat.exists
   block:
-    - name: Downloading {{ flink_url }} to {{ flink_tmp_archive }}
-      become: true
-      become_user: root
-      ansible.builtin.get_url:
-        url: '{{ flink_url }}'
-        dest: '{{ flink_tmp_archive }}'
-        mode: '644'
-        checksum: '{{ flink_checksum }}'
-        timeout: '{{ flink_download_timeout_seconds }}'
+    - name: Downloading flink, falling back to the archive for superseded releases
+      block:
+        - name: Downloading {{ flink_url }} to {{ flink_tmp_archive }}
+          become: true
+          become_user: root
+          ansible.builtin.get_url:
+            url: '{{ flink_url }}'
+            dest: '{{ flink_tmp_archive }}'
+            mode: '644'
+            checksum: '{{ flink_checksum }}'
+            timeout: '{{ flink_download_timeout_seconds }}'
+      rescue:
+        - name: Downloading {{ flink_archive_url }} to {{ flink_tmp_archive }}
+          become: true
+          become_user: root
+          ansible.builtin.get_url:
+            url: '{{ flink_archive_url }}'
+            dest: '{{ flink_tmp_archive }}'
+            mode: '644'
+            checksum: '{{ flink_checksum }}'
+            timeout: '{{ flink_download_timeout_seconds }}'
     - name: Installing andrewrothstein.unarchivedeps
       ansible.builtin.include_role:
         name: andrewrothstein.unarchivedeps

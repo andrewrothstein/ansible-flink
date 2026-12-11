@@ -2,8 +2,17 @@
 flink_ver: 2.3.1
 flink_scala_ver: '2.12'
 flink_mirror: https://www.apache.org/dist/flink
+# the mirror only carries current releases; superseded ones live here
+flink_archive_mirror: https://archive.apache.org/dist/flink
 flink_download_timeout_seconds: 600
 flink_install_parent_dir: /usr/local
+# flink runs on Java 17 and 21 and does not start on releases that removed the
+# Security Manager, so the JRE is pinned here rather than left at temurin's default
+flink_temurin_ver:
+  major: 21
+  minor: 0
+  patch: '13'
+  b: '9'
 flink_checksums:
   '1.8.1':
     # https://www.apache.org/dist/flink/flink-1.8.1/flink-1.8.1-bin-scala_2.11.tgz.sha512
@@ -18,6 +27,15 @@ flink_checksums:
   '1.16.1':
     # https://www.apache.org/dist/flink//flink-1.16.1/flink-1.16.1-bin-scala_2.12.tgz.sha512
     '2.12': sha512:ab268cc4256d942e6c7cfc7e1ab1ee712f0b605cec061fd9cfe23feed32d5f264ac998f5a00054e71305d4e661016055612f28d7a7c7b60c8bc16bc45c495636
+  '1.16.2':
+    # https://www.apache.org/dist/flink/flink-1.16.2/flink-1.16.2-bin-scala_2.12.tgz.sha512
+    '2.12': sha512:94d6000e9dcc9c793131a1c01ad0c97ae973f4b2e6eed36591d3c71c8f30316cc2bcd19260255f5d2bf8787730198e4cad6a333463ed11416f7161ac7ebc17ee
+  '1.16.3':
+    # https://www.apache.org/dist/flink/flink-1.16.3/flink-1.16.3-bin-scala_2.12.tgz.sha512
+    '2.12': sha512:12c4333b3589bfe0ba9e2c394c1f71683d932c7733deba12d08dbf9cff6d4fd1cb3a3d08177b2382bccf6287637a224fb7ed0e612502a37efcd4b5520c275082
+  '1.17.0':
+    # https://www.apache.org/dist/flink/flink-1.17.0/flink-1.17.0-bin-scala_2.12.tgz.sha512
+    '2.12': sha512:d6ce9eb5c5641abfa4184af980ed4285f5d6cd6a18e22eb48739cb920aa887417c8ae439c3857bdebc131f202d6f309d25f2785418b09611264c92e824a785b6
   '1.17.1':
     # https://www.apache.org/dist/flink//flink-1.17.1/flink-1.17.1-bin-scala_2.12.tgz.sha512
     '2.12': sha512:e4a0318a730c46bdf134e5fa071b7b01c634e7f2f131fe7f6fd44e8cff573f48497c2f1deaa9508f12cc2ab0ebb23564acb6f2dacbb4bd61ff2527cad3abe129
@@ -36,6 +54,9 @@ flink_checksums:
   '1.19.1':
     # https://www.apache.org/dist/flink//flink-1.19.1/flink-1.19.1-bin-scala_2.12.tgz.sha512
     '2.12': sha512:2be32fd038d078c9701f3557d0409b432a5d358749528a8f9113cec119972941b99b8dd375dd4e22e4895a8319b5409533209b3afd5fe73aeaa03566d76f0cc0
+  '1.19.2':
+    # https://www.apache.org/dist/flink/flink-1.19.2/flink-1.19.2-bin-scala_2.12.tgz.sha512
+    '2.12': sha512:8a6e3629f3efb0cecdda1eb32184ae7d35af37c09d6ffb38de76b099206acd977e208d3086f6d336dabb7e76dbdabe3e62ed4c1ae186eae9a748c4d5ca6d0b5c
   '1.19.3':
     # https://www.apache.org/dist/flink/flink-1.19.3/flink-1.19.3-bin-scala_2.12.tgz.sha512
     '2.12': sha512:8c69131bf6027c5936b9467c100a83b7f04fe4e86f55de777587d1ba74288b8997a305679836d8d871acfd60d43dd6101f93708d1784b3ba22d20e8f47e7dc3e
@@ -45,6 +66,9 @@ flink_checksums:
   '1.20.1':
     # https://www.apache.org/dist/flink//flink-1.20.1/flink-1.20.1-bin-scala_2.12.tgz.sha512
     '2.12': sha512:c50105a095839c663074d6a242e72d0e27886f584e0d568a89e3cf84b87da2b5cf188e230f65890a4622192ddad49b347d57ea5fe1c3510d27484b64a4b4c415
+  '1.20.2':
+    # https://www.apache.org/dist/flink/flink-1.20.2/flink-1.20.2-bin-scala_2.12.tgz.sha512
+    '2.12': sha512:245d66aeebaa2154287e7b80bd9670c208bcc6be6ca58f17b30e7b72a65e1753ab2f9ac18172b13c81df3ee3ba4e74c1dbb8bedf828030b56355f3b212aa3fa9
   '1.20.3':
     # https://www.apache.org/dist/flink/flink-1.20.3/flink-1.20.3-bin-scala_2.12.tgz.sha512
     '2.12': sha512:a26e9b970d1d390000bf1c5ce41455906f1a05c453538f974d2c63a36242ee922301c27578810bf549c274b3f2ff8d9da97f04eeae6926cfa81fe7e4b96ea203
@@ -84,6 +108,9 @@ flink_checksums:
   '2.2.1':
     # https://www.apache.org/dist/flink/flink-2.2.1/flink-2.2.1-bin-scala_2.12.tgz.sha512
     '2.12': sha512:9beb619520a9b9a94d71e165f51c2c2bf67d180fee2a6f88a85b05f23b513efd12897669b6b8b000a7f16c8c8835c3bdb1e7b83133ef63056dc98a2a67105f60
+  '2.2.2':
+    # https://www.apache.org/dist/flink/flink-2.2.2/flink-2.2.2-bin-scala_2.12.tgz.sha512
+    '2.12': sha512:0479b38363ffa2d9ddc9077bd0c601f372ed358c4253a49f7d21caff870626947e7348a697058d6c31863c9469924667a2f4f3c212dd1ea708a49de2d507252c
   '2.3.0':
     # https://www.apache.org/dist/flink/flink-2.3.0/flink-2.3.0-bin-scala_2.12.tgz.sha512
     '2.12': sha512:e5863767caeaa7c72e45fc62d45f7df9f435a1c83aed813ea550db39e9221194d148ea4a6c3bfb5604335974729c579d48c6c4c3eb43502e37310a0bf982462a

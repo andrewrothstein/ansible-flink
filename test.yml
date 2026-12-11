@@ -3,3 +3,14 @@
   hosts: all
   roles:
     - role: '{{ playbook_dir }}'
+  tasks:
+    - name: Executing 'flink --version'
+      ansible.builtin.command: sh -lc 'flink --version'
+      changed_when: false
+      register: flink_test_output
+    - name: Output from 'flink --version'
+      ansible.builtin.debug:
+        msg: '{{ flink_test_output.stdout }}'
+    - name: Checking the reported version
+      ansible.builtin.assert:
+        that: flink_ver in flink_test_output.stdout
