@@ -1,9 +1,9 @@
 ---
 flink_ver: 2.4.0
 flink_scala_ver: '2.12'
-flink_mirror: https://www.apache.org/dist/flink
-# the mirror only carries current releases; superseded ones live here
-flink_archive_mirror: https://archive.apache.org/dist/flink
+# The CDN only carries current releases. For an older version, override this with
+# https://archive.apache.org/dist/flink or a mirror you trust.
+flink_mirror: https://dlcdn.apache.org/flink
 flink_download_timeout_seconds: 600
 flink_install_parent_dir: /usr/local
 # flink runs on Java 17 and 21 and does not start on releases that removed the
